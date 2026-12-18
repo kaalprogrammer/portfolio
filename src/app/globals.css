@@ -1,26 +1,101 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Semantic tokens ───────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #ffffff;
+  --bg-subtle: #f8fafc;
+  --fg: #0f172a;
+  --fg-muted: #475569;
+  --fg-subtle: #64748b;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-soft: #eef2ff;
+  --accent-fg: #ffffff;
+  --grid-line: rgb(15 23 42 / 0.05);
+}
+
+.dark {
+  --bg: #0b0f1a;
+  --bg-subtle: #0f1524;
+  --fg: #f1f5f9;
+  --fg-muted: #a3b0c2;
+  --fg-subtle: #8492a6;
+  --card: #111827;
+  --border: #1f2a3d;
+  --accent: #818cf8;
+  --accent-hover: #a5b4fc;
+  --accent-soft: rgb(99 102 241 / 0.14);
+  --accent-fg: #0b0f1a;
+  --grid-line: rgb(241 245 249 / 0.04);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-fg: var(--accent-fg);
+  --font-sans: var(--font-plex-sans);
+  --font-mono: var(--font-jetbrains-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
+}
+
+/* Blog article typography */
+.prose-post { color: var(--fg-muted); line-height: 1.8; font-size: 1.0625rem; }
+.prose-post h2 { color: var(--fg); font-size: 1.5rem; font-weight: 600; margin: 2.5rem 0 1rem; letter-spacing: -0.01em; }
+.prose-post h3 { color: var(--fg); font-size: 1.2rem; font-weight: 600; margin: 2rem 0 0.75rem; }
+.prose-post p { margin: 1.25rem 0; }
+.prose-post a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.prose-post ul, .prose-post ol { margin: 1.25rem 0; padding-left: 1.5rem; }
+.prose-post ul { list-style: disc; }
+.prose-post ol { list-style: decimal; }
+.prose-post li { margin: 0.4rem 0; }
+.prose-post strong { color: var(--fg); font-weight: 600; }
+.prose-post code { font-family: var(--font-mono); font-size: 0.875em; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 6px; padding: 0.1rem 0.35rem; color: var(--fg); }
+.prose-post pre { background: #0f172a; color: #e2e8f0; border-radius: 12px; padding: 1.25rem; overflow-x: auto; margin: 1.5rem 0; font-size: 0.875rem; line-height: 1.7; }
+.prose-post pre code { background: none; border: 0; padding: 0; color: inherit; }
+.prose-post blockquote { border-left: 3px solid var(--accent); padding-left: 1rem; font-style: italic; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
